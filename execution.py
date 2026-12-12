@@ -28,7 +28,7 @@ def cli_workspace_args(request):
     """Select native launch cwd and cwd-persisting source only for managed runs."""
     if request.get('workspace'):
         return ['--in', ensure_text(request['workdir']), '--source', 'cli']
-    return ['--source', 'profile-delegate']
+    return ['--source', 'tool']  # hermes core rejects unknown --source tags (invalid_params); 'tool' = third-party integration
 
 
 def select_transport(request, detached):
